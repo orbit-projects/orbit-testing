@@ -57,3 +57,12 @@ process-count limits; engine-specific provisioning and image trust remain host r
 
 The test client and local service helpers do not establish production server conformance,
 performance, transport security, or release readiness.
+
+## Pytest integration boundary
+
+The optional `orbit_testing.pytest_plugin` composes an application's fixture-provided Orbit
+`Application` through Core's `ASGIApplication` and owns a function-scoped `TestClient` lifespan.
+It is opt-in so installing the runtime package does not change pytest discovery. Application
+projects supply routes, plugins, configuration, and dependencies by overriding the
+`orbit_application` fixture. The plugin does not become a second application factory, define
+business fixtures, or replace each repository's unit and adapter contract tests.

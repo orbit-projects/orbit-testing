@@ -14,6 +14,12 @@ ruff format --check src tests
 mypy
 ```
 
+Application repositories should install the optional `test` extra and enable
+`orbit_testing.pytest_plugin` in their own `tests/conftest.py`. Override the function-scoped
+`orbit_application` fixture to construct the application's real composition root. The plugin owns
+only test lifecycle and request helpers; routes, configuration, plugin wiring, and business
+assertions remain in the application repository. See the [application-level example](../../README.md#application-level-pytest-fixtures).
+
 Optional SDKs and live-service tests are described by the package README. Do not run an opt-in live test against a shared or production service unless its own documentation explicitly supports that use.
 
 Container-backed integration tests use `ContainerService` and require a local Docker or Podman
