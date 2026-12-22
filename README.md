@@ -64,6 +64,50 @@ helper is for trusted local images and does not create cloud resources or valida
 behavior. Access to a Docker or Podman engine can grant broad host control, so only run trusted
 images and test code.
 
+## Application-level pytest fixtures
+
+Install the test extra and enable the opt-in plugin in the application repository's
+`tests/conftest.py`:
+
+```bash
+python -m pip install 'orbit-testing[test]'
+```
+
+```python
+import pytest
+from orbit import Application, ApplicationConfig
+from orbit.asgi import Response
+
+pytest_plugins = ["orbit_testing.pytest_plugin"]
+
+
+@pytest.fixture
+def orbit_application():
+    app = Application(ApplicationConfig(name="shop"))
+
+    @app.router.route("/health", name="health")
+    async def health(request):
+        return Response.json({"status": "ok"})
+
+    return app
+```
+
+Application tests can then use the function-scoped client fixture:
+
+```python
+async def test_health(orbit_client):
+    response = await orbit_client.request("GET", "/health")
+    assert response.status == 200
+    assert response.json() == {"status": "ok"}
+```
+
+The plugin is opt-in and imports only in the application's test environment. Its default
+`orbit_application` fixture is an empty application; override it to compose the actual routes,
+plugins, and dependencies under test. The `orbit_client` fixture starts and stops that application
+for each test. Use `@pytest.mark.asyncio` or configure `asyncio_mode = "auto"` for async tests.
+The fixture exercises Orbit's in-process ASGI contract; it does not test network listeners,
+reverse proxies, TLS transport, or production infrastructure.
+
 ## Status
 
 This package is alpha; its API is not stable and it is not yet a published release. It supports
