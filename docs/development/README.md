@@ -35,6 +35,44 @@ the ASGI scope scheme and default server port for the in-process request; it doe
 connection, validate certificates, or test proxy and ingress configuration. Keep the default
 `http` scheme for tests that should verify secure handlers reject non-TLS requests.
 
+## Application CI example
+
+In an application repository, include `orbit-testing[test]` in the development dependencies and
+run the normal test suite with deterministic provider fakes and the in-process application client.
+Adapt the Python matrix to the versions declared by that application:
+
+```yaml
+name: Tests
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.11', '3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install -e '.[dev]'
+      - run: python -m pytest -q -m 'not live'
+```
+
+Register the `live` marker in the application's pytest configuration. Keep tests that need live
+services in a separate job that runs only on deliberate manual dispatch. Do not add provider
+credentials or shared infrastructure to the default pull request job. Use disposable test resources
+only when an operator deliberately starts the live job; the normal application suite should use
+fakes and in-process clients.
+
 The HTTPS-scheme option and request-target contract passed the package suite on CPython
 **3.11.14, 3.12.14, 3.13.15, and 3.14.7**: 43 tests per interpreter, Ruff lint/format, strict mypy,
 and wheel/sdist builds. These checks exercise the declared Python support range; they do not validate
