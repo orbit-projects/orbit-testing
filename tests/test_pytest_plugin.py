@@ -1,8 +1,8 @@
 """Application-level pytest fixture integration tests."""
 
 
-def test_plugin_runs_a_composed_application_through_its_lifespan(pytester) -> None:
-    """The public fixture can test app routes and owns startup and shutdown."""
+def test_plugin_runs_a_composed_application_with_config_and_dependencies(pytester) -> None:
+    """The public fixture exposes configured app behavior through request-scoped dependencies."""
     pytester.makeconftest(
         'pytest_plugins = ["orbit_testing.pytest_plugin"]\n'
         "import pytest\n"
@@ -10,10 +10,13 @@ def test_plugin_runs_a_composed_application_through_its_lifespan(pytester) -> No
         "from orbit.asgi import Response\n"
         "@pytest.fixture\n"
         "def orbit_application():\n"
-        '    app = Application(ApplicationConfig(name="shop"))\n'
+        '    app = Application(ApplicationConfig(name="shop", environment="testing"))\n'
+        '    app.container.register_instance("app-name", app.config.application.name)\n'
         '    @app.router.route("/health", name="health")\n'
         "    async def health(request):\n"
-        '        return Response.json({"status": "ok"})\n'
+        '        name = await request.container.aresolve("app-name")\n'
+        '        return Response.json({"status": "ok", "name": name, '
+        '"environment": app.config.application.environment})\n'
         "    return app\n"
     )
     pytester.makepyfile(
@@ -22,7 +25,8 @@ def test_plugin_runs_a_composed_application_through_its_lifespan(pytester) -> No
         "async def test_health(orbit_client):\n"
         '    response = await orbit_client.request("GET", "/health")\n'
         "    assert response.status == 200\n"
-        '    assert response.json() == {"status": "ok"}\n'
+        '    assert response.json() == {"status": "ok", "name": "shop", '
+        '"environment": "testing"}\n'
     )
     pytester.makeini(
         "[pytest]\nasyncio_mode = auto\nasyncio_default_fixture_loop_scope = function\n"
