@@ -4,6 +4,8 @@ Notable changes to `orbit-testing` are recorded here.
 
 ## Unreleased
 
+- Install the built wheel and source distribution into isolated targets and import the installed
+  package in CI.
 - Exercise granted and denied authenticated routes through the opt-in pytest fixtures with a
   deterministic authenticator and authorizer.
 - Use local workspace installation commands in application test setup examples and set the async

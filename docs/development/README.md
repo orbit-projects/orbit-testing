@@ -75,9 +75,12 @@ fakes and in-process clients.
 
 ## Release readiness
 
-Orbit Testing is an unpublished `0.1.0` alpha package. CI builds wheel and source distributions but
-does not install those artifacts or publish them. A successful in-process test suite does not prove
-real server transport, TLS, proxy, or container-engine behavior.
+Orbit Testing is an unpublished `0.1.0` alpha package. CI builds wheel and source distributions,
+installs each into a separate temporary target without resolving dependencies, and verifies the
+package imports from that target. This validates archive installation and package import; it does
+not validate a consumer environment with a separately released Core version or publish the
+artifacts. A successful in-process test suite does not prove real server transport, TLS, proxy, or
+container-engine behavior.
 
 Before a release:
 
