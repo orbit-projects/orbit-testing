@@ -73,6 +73,34 @@ credentials or shared infrastructure to the default pull request job. Use dispos
 only when an operator deliberately starts the live job; the normal application suite should use
 fakes and in-process clients.
 
+## Release readiness
+
+Orbit Testing is an unpublished `0.1.0` alpha package. CI builds wheel and source distributions but
+does not install those artifacts or publish them. A successful in-process test suite does not prove
+real server transport, TLS, proxy, or container-engine behavior.
+
+Before a release:
+
+- Align the version and dated changelog entry. Review Python 3.11–3.14 support, Core dependency
+  bounds, the separate `test` extra, Apache-2.0 metadata, and the contents of both distributions.
+- Require the hosted Python 3.11–3.14 matrix on the release commit, including lifecycle and
+  protocol tests, lint/format, strict typing, dependency audit, and artifact builds.
+- Install the wheel and source distribution in clean environments with a compatible released Core
+  version. Inspect the public client, pytest plugin, typing marker, package metadata, and optional
+  dependencies; verify ordinary installation does not enable pytest integration or a container
+  engine dependency.
+- Review request/response framing, capture ceilings, lifespan timeouts and cleanup, and the
+  single-use client contract. Confirm the docs distinguish the simulated HTTPS ASGI scheme from a
+  TLS connection and in-process requests from network-server behavior.
+- Keep container-backed checks opt-in. When intentionally validating `ContainerService`, use a
+  disposable local engine and trusted images, synthetic data, loopback ports, bounded resources,
+  and cleanup evidence. Do not use production credentials or datasets.
+- Protect any future publishing workflow, verify package ownership and permissions, and use
+  provenance and short-lived credentials where supported.
+
+Until artifact installation and publishing controls are verified, do not publish from a local
+checkout or describe this alpha as a production transport or TLS test harness.
+
 The HTTPS-scheme option and request-target contract passed the package suite on CPython
 **3.11.14, 3.12.14, 3.13.15, and 3.14.7**: 43 tests per interpreter, Ruff lint/format, strict mypy,
 and wheel/sdist builds. These checks exercise the declared Python support range; they do not validate
