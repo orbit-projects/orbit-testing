@@ -3,8 +3,10 @@
 `orbit-testing` provides an in-process client for testing Orbit applications through the real
 ASGI protocol, without opening sockets or installing another web framework.
 
+From the Orbit workspace root, install Core and the test client with:
+
 ```bash
-pip install orbit-core orbit-testing
+python -m pip install -e ./orbit-core -e ./orbit-testing
 ```
 
 ```python
@@ -70,8 +72,11 @@ Install the test extra and enable the opt-in plugin in the application repositor
 `tests/conftest.py`:
 
 ```bash
-python -m pip install 'orbit-testing[test]'
+python -m pip install -e ./orbit-core -e './orbit-testing[test]'
 ```
+
+Both commands run from the Orbit workspace root. The `test` extra provides pytest and
+pytest-asyncio without adding either dependency to runtime installations.
 
 ```python
 import pytest
@@ -107,6 +112,12 @@ plugins, and dependencies under test. The `orbit_client` fixture starts and stop
 for each test. Use `@pytest.mark.asyncio` or configure `asyncio_mode = "auto"` for async tests.
 The fixture exercises Orbit's in-process ASGI contract; it does not test network listeners,
 reverse proxies, TLS transport, or production infrastructure.
+
+For authenticated routes, override `orbit_asgi_application` to build Core's `ASGIApplication` with
+the application's authenticator and authorizer. Requests made through `orbit_client` then exercise
+the same route-role checks and denial responses as other ASGI tests. Keep real authorization enabled
+in tests that claim to cover protected routes; inject deterministic identities and policies instead
+of bypassing the security boundary.
 
 ## Status
 
