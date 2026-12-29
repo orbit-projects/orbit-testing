@@ -6,10 +6,11 @@ Notable changes to `orbit-testing` are recorded here.
 
 - Install the built wheel and source distribution into isolated targets and import the installed
   package in CI.
+- Remove workspace-root installation commands and current publication status from public guides.
 - Exercise granted and denied authenticated routes through the opt-in pytest fixtures with a
   deterministic authenticator and authorizer.
-- Use local workspace installation commands in application test setup examples and set the async
-  fixture loop scope explicitly for stable pytest behavior.
+- Document application test setup examples and set the async fixture loop scope explicitly for
+  stable pytest behavior.
 - Initial release notes for in-process ASGI client and application-level pytest fixtures, including
   lifespan handling, bounded request and response framing, and explicit HTTP scope behavior.
 - Documented bounded local container helpers and clarified that this package does not establish

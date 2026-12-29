@@ -75,7 +75,7 @@ fakes and in-process clients.
 
 ## Release readiness
 
-Orbit Testing is an unpublished `0.1.0` alpha package. CI builds wheel and source distributions,
+Orbit Testing is an alpha package. CI builds wheel and source distributions,
 installs each into a separate temporary target without resolving dependencies, and verifies the
 package imports from that target. This validates archive installation and package import; it does
 not validate a consumer environment with a separately released Core version or publish the
