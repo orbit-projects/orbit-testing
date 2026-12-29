@@ -3,11 +3,8 @@
 `orbit-testing` provides an in-process client for testing Orbit applications through the real
 ASGI protocol, without opening sockets or installing another web framework.
 
-From the Orbit workspace root, install Core and the test client with:
-
-```bash
-python -m pip install -e ./orbit-core -e ./orbit-testing
-```
+Install Orbit Core and this development package from the package sources configured for your
+application.
 
 ```python
 from orbit import Application, ApplicationConfig
@@ -119,19 +116,10 @@ the same route-role checks and denial responses as other ASGI tests. Keep real a
 in tests that claim to cover protected routes; inject deterministic identities and policies instead
 of bypassing the security boundary.
 
-## Status
+## Compatibility
 
-This package is alpha; its API is not stable and it is not yet a published release. It supports
-Python 3.11 through 3.14.
-
-## Workspace development
-
-For the Orbit multi-repository development workspace, install this package editable before running
-Core or sibling integration tests:
-
-```bash
-python -m pip install -e ../orbit-testing
-```
+The package supports Python 3.11 through 3.14. Core and plugin test suites use it as a
+development-only dependency; application runtime environments do not need it.
 
 ## Documentation
 
