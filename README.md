@@ -68,12 +68,9 @@ images and test code.
 Install the test extra and enable the opt-in plugin in the application repository's
 `tests/conftest.py`:
 
-```bash
-python -m pip install -e ./orbit-core -e './orbit-testing[test]'
-```
-
-Both commands run from the Orbit workspace root. The `test` extra provides pytest and
-pytest-asyncio without adding either dependency to runtime installations.
+Install the `test` extra in the application test environment from the package sources configured
+for that project. It provides pytest and pytest-asyncio without adding either dependency to runtime
+installations.
 
 ```python
 import pytest
