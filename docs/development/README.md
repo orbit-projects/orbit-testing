@@ -1,6 +1,6 @@
 # Orbit Testing: development
 
-This package declares support for `>=3.11,<3.15` in `pyproject.toml`. That declaration is distinct from evidence that hosted CI ran.
+The package supports Python 3.11 through 3.14. That declaration is distinct from evidence that hosted CI ran.
 
 Use the checks for each language manifest present in this repository:
 
@@ -104,10 +104,9 @@ Before a release:
 Until artifact installation and publishing controls are verified, do not publish from a local
 checkout or describe this alpha as a production transport or TLS test harness.
 
-The HTTPS-scheme option and request-target contract passed the package suite on CPython
-**3.11.14, 3.12.14, 3.13.15, and 3.14.7**: 43 tests per interpreter, Ruff lint/format, strict mypy,
-and wheel/sdist builds. These checks exercise the declared Python support range; they do not validate
-real TLS transport, certificates, proxy headers, or ingress configuration.
+Hosted CI status and owner-run validation should be reported with the workflow and environment that
+produced them. In-process tests cover the ASGI contract and do not establish network transport,
+real TLS, certificate, proxy, or ingress behavior.
 
 ## Contribution expectations
 
