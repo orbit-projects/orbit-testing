@@ -6,7 +6,7 @@ Notable changes to `orbit-testing` are recorded here.
 
 - Install the built wheel and source distribution into isolated targets and import the installed
   package in CI.
-- Remove workspace-root installation commands and current publication status from public guides.
+- Remove workspace-root installation commands, current publication status, and stale local validation results from public guides.
 - Exercise granted and denied authenticated routes through the opt-in pytest fixtures with a
   deterministic authenticator and authorizer.
 - Document application test setup examples and set the async fixture loop scope explicitly for
